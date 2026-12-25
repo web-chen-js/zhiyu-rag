@@ -3,7 +3,7 @@ name: zhiyu-rag
 description: Search a local Zhiyu knowledge base or index a specific user-requested file with the zhiyu-rag MCP server. 用知屿查本机文档并标注出处。
 ---
 
-Use the registered zhiyu-rag MCP tools. If unavailable, point to https://github.com/web-chen-js/zhiyu-rag#quick-start and explain that the server must be installed, registered and running. Do not change permissions automatically.
+Use the registered zhiyu-rag MCP tools. On WorkBuddy, run `python zhiyu.py install workbuddy-plugin` once to register the server and install this skill, then restart the client; the connector name is `zhiyu-rag`. If unavailable or the connector reports that authorization is required, stop retrying, point to https://github.com/web-chen-js/zhiyu-rag#quick-start and explain that the server must be installed, registered and running. Do not change permissions automatically.
 
 1. For an indexed document, use list_documents to disambiguate versions, then search_knowledge with doc and limit 3. Do not broaden scope without consent.
 2. For a new file, confirm the user requested persistent import for that path. Use search_file only within the allowed scope. If denied, explain the single-file CLI option. Never scan directories.

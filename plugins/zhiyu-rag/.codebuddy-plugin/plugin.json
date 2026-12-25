@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zhiyu-rag",
+  "version": "0.1.0",
+  "description": "WorkBuddy skill for searching a local Zhiyu library with cited evidence. Install with python zhiyu.py install workbuddy-plugin (registers the MCP server and the skill).",
+  "author": {
+    "name": "web-chen-js",
+    "url": "https://github.com/web-chen-js/zhiyu-rag"
+  },
+  "homepage": "https://github.com/web-chen-js/zhiyu-rag",
+  "repository": "https://github.com/web-chen-js/zhiyu-rag.git",
+  "license": "MIT",
+  "keywords": ["rag", "mcp", "document-search", "local", "chinese"],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "知屿文档检索",
+          "en": "Zhiyu RAG"
+        },
+        "description": {
+          "zh": "本机文档检索与定向导入，回答附原文出处；一条命令安装 MCP 与技能",
+          "en": "Search local documents with cited passages; install with python zhiyu.py install workbuddy-plugin"
+        }
+      }
+    }
+  }
+}
