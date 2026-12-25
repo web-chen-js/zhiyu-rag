@@ -1,0 +1,10 @@
+{
+  "name": "zhiyu",
+  "interface": {"displayName": "Zhiyu"},
+  "plugins": [{
+    "name": "zhiyu-rag",
+    "source": {"source": "local", "path": "./plugins/zhiyu-rag"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}

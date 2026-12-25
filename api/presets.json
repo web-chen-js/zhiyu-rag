@@ -1,0 +1,241 @@
+[
+  {
+    "id": "deepseek",
+    "label": "DeepSeek 官方",
+    "endpoint": "https://api.deepseek.com",
+    "models": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ],
+    "defaultModel": "deepseek-flash"
+  },
+  {
+    "id": "dashscope",
+    "label": "通义千问 / 阿里百炼",
+    "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "models": [
+      "qwen-plus",
+      "qwen-max",
+      "qwen-turbo",
+      "qwen-long",
+      "qwen3-235b-a22b",
+      "qwen3-32b",
+      "qwen2.5-72b-instruct"
+    ],
+    "defaultModel": "qwen-plus"
+  },
+  {
+    "id": "moonshot",
+    "label": "Moonshot / Kimi",
+    "endpoint": "https://api.moonshot.cn/v1",
+    "models": [
+      "moonshot-v1-8k",
+      "moonshot-v1-32k",
+      "moonshot-v1-128k",
+      "kimi-k2-0711-preview"
+    ],
+    "defaultModel": "moonshot-v1-32k"
+  },
+  {
+    "id": "zhipu",
+    "label": "智谱 GLM",
+    "endpoint": "https://open.bigmodel.cn/api/paas/v4",
+    "models": [
+      "glm-4.5",
+      "glm-4.5-air",
+      "glm-4-plus",
+      "glm-4-air",
+      "glm-4-flash"
+    ],
+    "defaultModel": "glm-4.5"
+  },
+  {
+    "id": "volcengine",
+    "label": "火山方舟",
+    "endpoint": "https://ark.cn-beijing.volces.com/api/v3",
+    "models": [
+      "doubao-seed-1-6",
+      "doubao-1-5-pro-32k",
+      "doubao-1-5-lite-32k",
+      "deepseek-r1",
+      "deepseek-v3"
+    ],
+    "defaultModel": "doubao-seed-1-6"
+  },
+  {
+    "id": "siliconflow",
+    "label": "硅基流动 SiliconFlow",
+    "endpoint": "https://api.siliconflow.cn/v1",
+    "models": [
+      "deepseek-ai/DeepSeek-V3",
+      "deepseek-ai/DeepSeek-R1",
+      "Qwen/Qwen3-235B-A22B",
+      "Qwen/Qwen3-32B",
+      "moonshotai/Kimi-K2-Instruct"
+    ],
+    "defaultModel": "deepseek-ai/DeepSeek-V3"
+  },
+  {
+    "id": "minimax",
+    "label": "MiniMax",
+    "endpoint": "https://api.minimax.chat/v1",
+    "models": [
+      "MiniMax-Text-01",
+      "MiniMax-M1",
+      "abab6.5s-chat",
+      "abab6.5g-chat"
+    ],
+    "defaultModel": "MiniMax-Text-01"
+  },
+  {
+    "id": "mimo-openrouter",
+    "label": "小米 MiMo / OpenRouter",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "models": [
+      "xiaomi/mimo-v2.5-pro",
+      "xiaomi/mimo-v2.5",
+      "xiaomi/mimo-v2-pro",
+      "xiaomi/mimo-v2-flash",
+      "xiaomi/mimo-7b"
+    ],
+    "defaultModel": "xiaomi/mimo-v2.5-pro"
+  },
+  {
+    "id": "openai",
+    "label": "OpenAI 官方",
+    "endpoint": "https://api.openai.com/v1",
+    "models": [
+      "gpt-5",
+      "gpt-5-mini",
+      "gpt-5-nano",
+      "gpt-4.1",
+      "gpt-4.1-mini",
+      "gpt-4o"
+    ],
+    "defaultModel": "gpt-5-mini"
+  },
+  {
+    "id": "openrouter",
+    "label": "OpenRouter 聚合",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "models": [
+      "openai/gpt-5-mini",
+      "anthropic/claude-sonnet-4",
+      "google/gemini-2.5-pro",
+      "deepseek/deepseek-chat-v3-0324",
+      "x-ai/grok-4",
+      "meta-llama/llama-3.3-70b-instruct",
+      "xiaomi/mimo-v2.5-pro"
+    ],
+    "defaultModel": "openai/gpt-5-mini"
+  },
+  {
+    "id": "gemini",
+    "label": "Google Gemini",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "models": [
+      "gemini-3.5-flash",
+      "gemini-2.5-pro",
+      "gemini-2.5-flash",
+      "gemini-2.0-flash",
+      "gemini-2.0-flash-lite"
+    ],
+    "defaultModel": "gemini-2.5-flash"
+  },
+  {
+    "id": "groq",
+    "label": "Groq",
+    "endpoint": "https://api.groq.com/openai/v1",
+    "models": [
+      "llama-3.3-70b-versatile",
+      "llama-3.1-8b-instant",
+      "openai/gpt-oss-120b",
+      "deepseek-r1-distill-llama-70b"
+    ],
+    "defaultModel": "llama-3.3-70b-versatile"
+  },
+  {
+    "id": "xai",
+    "label": "xAI Grok",
+    "endpoint": "https://api.x.ai/v1",
+    "models": [
+      "grok-4",
+      "grok-4-fast",
+      "grok-3",
+      "grok-3-mini"
+    ],
+    "defaultModel": "grok-4-fast"
+  },
+  {
+    "id": "mistral",
+    "label": "Mistral",
+    "endpoint": "https://api.mistral.ai/v1",
+    "models": [
+      "mistral-large-latest",
+      "mistral-medium-latest",
+      "mistral-small-latest",
+      "codestral-latest"
+    ],
+    "defaultModel": "mistral-large-latest"
+  },
+  {
+    "id": "together",
+    "label": "Together AI",
+    "endpoint": "https://api.together.xyz/v1",
+    "models": [
+      "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "Qwen/Qwen2.5-72B-Instruct-Turbo",
+      "deepseek-ai/DeepSeek-V3",
+      "mistralai/Mixtral-8x22B-Instruct-v0.1"
+    ],
+    "defaultModel": "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+  },
+  {
+    "id": "baichuan",
+    "label": "百川智能",
+    "endpoint": "https://api.baichuan-ai.com/v1",
+    "models": [
+      "Baichuan4",
+      "Baichuan4-Air",
+      "Baichuan3-Turbo",
+      "Baichuan3-Turbo-128k"
+    ],
+    "defaultModel": "Baichuan4"
+  },
+  {
+    "id": "yi",
+    "label": "零一万物 01.AI",
+    "endpoint": "https://api.lingyiwanwu.com/v1",
+    "models": [
+      "yi-large",
+      "yi-medium",
+      "yi-spark",
+      "yi-large-rag"
+    ],
+    "defaultModel": "yi-large"
+  },
+  {
+    "id": "stepfun",
+    "label": "阶跃星辰 StepFun",
+    "endpoint": "https://api.stepfun.com/v1",
+    "models": [
+      "step-2-16k",
+      "step-1-256k",
+      "step-1-32k",
+      "step-1-8k"
+    ],
+    "defaultModel": "step-2-16k"
+  },
+  {
+    "id": "perplexity",
+    "label": "Perplexity",
+    "endpoint": "https://api.perplexity.ai",
+    "models": [
+      "sonar",
+      "sonar-pro",
+      "sonar-reasoning",
+      "sonar-deep-research"
+    ],
+    "defaultModel": "sonar-pro"
+  }
+]

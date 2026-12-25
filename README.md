@@ -1,0 +1,68 @@
+# Zhiyu RAG · 知屿
+
+[中文安装与使用](README.zh-CN.md) · [功能详解](docs/features.md) · [Agent setup](docs/agents.md) · [Releases](https://github.com/web-chen-js/zhiyu-rag/releases)
+
+Search a local document from the command line, a browser or an MCP client. Zhiyu indexes text on your machine and returns passages with their source. Chinese documents are the primary target. The web interface is in Chinese.
+
+## Quick start
+
+Use Git and 64-bit Python 3.10 or 3.11 with pip and venv. On Linux/macOS substitute `python3` for `python` if needed. On headless Linux, OpenCV may need libGL and libglib. The first setup downloads Python packages and the Chinese BGE encoder from Hugging Face or ModelScope. No API key, Node.js or GPU is required for search.
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/web-chen-js/zhiyu-rag.git
+cd zhiyu-rag
+python zhiyu.py setup
+python zhiyu.py start
+```
+
+Keep this terminal open. In a second terminal in the same checkout run:
+
+```sh
+python zhiyu.py search "examples/员工权限申请制度.txt" "用户数据导出权限最长可以申请几天？"
+```
+
+Look for `stage: ready` and **3 个连续自然日** in `sources`. Replace the filename and question to search your own document. This persists the file and index in the library. It returns evidence, not generated prose. Stop the service with Ctrl+C.
+
+## Use with an agent
+
+Choose one command in the second terminal. Registering a server does not start the API. Restart the client after registration.
+
+```sh
+python zhiyu.py install codex
+python zhiyu.py install workbuddy
+python zhiyu.py config
+```
+
+The first two commands register a read-only MCP server for the specified client. The last prints JSON for other compatible clients. To enable importing files choose the [folder-scoped variant](docs/agents.md) **before** registration. The optional Codex skill is distributed via our GitHub marketplace.
+
+## Optional browser application
+
+Use Node.js 24 and pnpm 12.15.0. Stop the server before rebuilding. Skip the first line if you only need search or intend to configure an external model.
+
+```sh
+python zhiyu.py setup --with-chat
+pnpm install --frozen-lockfile
+pnpm build
+python zhiyu.py start
+```
+
+Open [the UI](http://127.0.0.1:8766/) or [FastAPI Swagger UI](http://127.0.0.1:8766/docs). Local chat needs a platform supported by the prebuilt node-llama-cpp binaries. Small models can misread numbers. Check the original passage.
+
+## What it does
+
+- Parse TXT, TEXT, Markdown, PDF (including OCR) and DOCX up to 200 MiB. Track queued imports and inspect versions.
+- Split by sentence, paragraph, fixed windows, headings, token boundaries or experimental semantic breaks. Retrieve small passages and optionally expand to their parent or neighbors.
+- Combine BGE vector search with SQLite FTS5 keyword ranking using reciprocal rank fusion. Inspect candidates in the retrieval lab. Optional cross-encoder reranking requires `python scripts/download_reranker.py` and curl.
+- Stream chat answers with citations, ask follow-up questions and recall recent turns. The CLI and MCP return evidence directly.
+
+## Privacy and limitations
+
+Single user, loopback only. No account isolation. Never expose this API to the internet. Only connect trusted clients. **Read-only clients can search the entire library.** Import permissions limit new files only. Agent providers may receive retrieved text. Remote chat sends prompts and selected context to the chosen provider. Keep credentials out of Git and bug reports.
+
+Back up the entire `data/` directory with the server stopped. Browser history and citation snapshots are separate. Deleting a document does not erase copies in chats, other agents or backups. Keep the checkout in place after registration. Re-register after moving it.
+
+## Development
+
+Run `.venv/Scripts/python.exe -m pytest -q` on Windows or `.venv/bin/python -m pytest -q` on Unix after setup. Optional reranker and font tests may skip. With a disposable service running, use the same interpreter with `-m tests.mcp_files_smoke` for end-to-end import and search.
+
+[MIT](LICENSE) covers project code. External packages and model weights retain their own licenses. No weights are bundled. See [BGE](https://huggingface.co/Xenova/bge-small-zh-v1.5), [Qwen](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) and [reranker](https://huggingface.co/Xenova/bge-reranker-base).

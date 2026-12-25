@@ -1,0 +1,15 @@
+data/
+models/
+dist/
+node_modules/
+.venv/
+.env*
+*.sqlite*
+*.db
+*.log
+__pycache__/
+.pytest_cache/
+*.local.json
+.workbuddy/
+.DS_Store
+inbox/

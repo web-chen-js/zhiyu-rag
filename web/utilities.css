@@ -1,0 +1,13 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./EvidenceCard.vue";
+@source "./Library.vue";
+@source "./Workspace.vue";
+@source not inline("table filter container");
+@theme inline {
+  --color-accent: var(--el-color-primary);
+  --color-muted: var(--dim);
+  --color-surface: var(--soft);
+  --color-line: var(--border);
+}

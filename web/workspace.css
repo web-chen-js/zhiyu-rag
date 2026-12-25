@@ -1,0 +1,36 @@
+.workspace{display:flex;flex-direction:column;flex:1;overflow:hidden}
+.scope{display:flex;align-items:center;gap:10px;padding:14px 4%;border-bottom:1px solid var(--border)}
+.scope .text{margin-left:auto}
+.messages{overflow:auto;flex:1;padding:20px}
+.conversation,.composer{width:min(800px,100%);margin:0 auto}
+.welcome{text-align:center;margin-top:10vh}
+.welcome h1{margin-top:15px;font-size:24px}
+.welcome p{margin:10px 0 22px}
+.testing .welcome{margin-top:4vh}
+.welcome>svg.lucide{width:35px;height:35px;color:var(--violet)}
+.questions{margin:26px auto;width:min(435px,100%);display:grid;gap:10px}
+.questions button{border:1px solid var(--border);border-radius:12px;text-align:left;padding:14px 18px;justify-content:space-between;white-space:normal}
+.questions button:hover{background:var(--soft);color:var(--violet)}
+.questions svg{color:var(--dim)}
+.composer{padding:8px 20px 16px;text-align:center}
+.composer>div,.testform{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:16px;padding:12px;box-shadow:0 3px 18px #21254c0a}
+.composer textarea,.testform input{flex:1;min-width:0;outline:none;color:var(--ink);resize:none;line-height:1.7;padding-left:5px;font-size:15px}
+.composer>div .primary{width:38px;height:38px;padding:0;border-radius:12px}
+.composer small{display:block;margin-top:10px}
+.question{background:var(--lav);color:var(--ink);padding:11px 17px;border-radius:18px 18px 3px 18px;margin:14px 0 24px auto;width:fit-content;max-width:84%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+.reply{display:flex;align-items:flex-start;gap:13px;margin-bottom:30px}
+.message{flex:1;min-width:0;overflow-wrap:anywhere}
+.markdown,.markdown p{color:var(--ink);font-size:15px;line-height:1.95;margin:0 0 6px}
+.markdown pre{overflow:auto;background:var(--soft);padding:12px;border-radius:10px}
+.message summary,.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);cursor:pointer;line-height:2.2}
+.message summary{color:var(--violet)}
+.message summary:after{content:'展开';font-size:12px}
+.message details[open] summary:after{content:'收起'}
+.message .part{margin:7px 0}.message small svg{width:14px;height:14px;margin-right:5px}
+.message .actions svg{width:15px;height:15px}
+@media(max-width:640px){.welcome{margin-top:4vh}.scope{padding:10px 16px}.messages{padding:12px 15px}.welcome h1{font-size:20px}.welcome p{font-size:13px}.composer{padding:5px 13px max(10px,env(safe-area-inset-bottom))}.composer small{font-size:11px}.composer textarea,.testform input{font-size:16px}.testform{padding:8px}.reply{gap:9px}}
+
+
+.model-picker{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:12px;margin:0 4px 10px}
+.model-picker>span,.scope>svg{flex:none}.fixed-scope{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scope .text{flex:none}.scope,.composer{flex-shrink:0}
+.composer .cloud-note{color:var(--violet);font-weight:600}

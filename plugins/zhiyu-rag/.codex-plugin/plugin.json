@@ -1,0 +1,13 @@
+{
+  "name": "zhiyu-rag",
+  "version": "0.1.0",
+  "description": "Search a local Zhiyu library and cite evidence. Requires the separately installed Zhiyu MCP server.",
+  "author": {"name":"web-chen-js"},
+  "homepage": "https://github.com/web-chen-js/zhiyu-rag",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Zhiyu RAG",
+    "shortDescription": "Find cited passages with the local Zhiyu MCP server."
+  }
+}
