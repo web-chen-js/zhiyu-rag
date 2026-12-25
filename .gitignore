@@ -13,3 +13,5 @@ __pycache__/
 .workbuddy/
 .DS_Store
 inbox/
+zhiyu.json
+zhiyu-config.json

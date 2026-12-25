@@ -25,16 +25,19 @@ Look for `stage: ready` and **3 个连续自然日** in `sources`. Replace the f
 
 ## Use with an agent
 
-Choose one command in the second terminal. Registering a server does not start the API. Restart the client after registration.
+Choose the command for your agent in the second terminal. Each `*-plugin` command registers the MCP server **and** installs the skill, icon and display metadata for that agent. Registering a server does not start the API. Restart the client after installation.
 
 ```sh
-python zhiyu.py install codex
-python zhiyu.py install workbuddy
-python zhiyu.py install workbuddy-plugin
-python zhiyu.py config
+python zhiyu.py install workbuddy-plugin   # WorkBuddy
+python zhiyu.py install claude-plugin      # Claude Code
+python zhiyu.py install gemini-plugin      # Gemini CLI
+python zhiyu.py install cursor-plugin      # Cursor
+python zhiyu.py install dsh-plugin         # DeepSeek Harness (DSH)
+python zhiyu.py install agents-skill       # ~/.agents/skills (Agent Skills standard)
+python zhiyu.py install all-plugins        # every target above
 ```
 
-The first two commands register a read-only MCP server for the specified client. `install workbuddy-plugin` does both in one step: it registers the MCP server and installs the WorkBuddy skill plugin (skill, icon and display metadata) into `~/.workbuddy/plugins/marketplaces/workbuddy-plugins-local`. The last command prints JSON for other compatible clients. To enable importing files choose the [folder-scoped variant](docs/agents.md) **before** registration. The optional Codex skill is distributed via our GitHub marketplace (see [Agent setup](docs/agents.md)).
+For Codex, run `python zhiyu.py install codex` and then add the skill from the GitHub marketplace; `python zhiyu.py config` prints JSON for other MCP clients. Add `--allow-root ./inbox` to any install command to let the agent import new files from a dedicated folder. See [Agent setup](docs/agents.md) for the full command, icon and metadata matrix per agent.
 
 ## Optional browser application
 

@@ -1,0 +1,31 @@
+{
+  "name": "zhiyu-rag-dsh",
+  "version": "0.1.0",
+  "description": "知屿本机文档检索 DSH 插件：注册 zhiyu-rag MCP 并提供检索技能与出处标注指引",
+  "description_en": "DeepSeek Harness bundle for Zhiyu RAG: registers the local MCP server and bundles the search skill",
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./icon.png",
+  "license": "MIT",
+  "homepage": "https://github.com/web-chen-js/zhiyu-rag",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/web-chen-js/zhiyu-rag.git"
+  },
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "files": [
+    "lib",
+    "icon.png",
+    "cordis.patch.yml",
+    "locale",
+    "skills",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

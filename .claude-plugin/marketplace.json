@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "zhiyu-rag",
+  "description": "知屿本机文档检索插件市场 / Zhiyu RAG plugin marketplace",
+  "owner": {
+    "name": "web-chen-js"
+  },
+  "plugins": [
+    {
+      "name": "zhiyu-rag",
+      "displayName": "知屿文档检索 / Zhiyu RAG",
+      "description": "本机文档检索与定向导入，回答附原文出处；安装前先运行 python zhiyu.py install claude-plugin",
+      "source": "./plugins/zhiyu-rag",
+      "category": "productivity",
+      "tags": ["rag", "mcp", "local", "chinese"]
+    }
+  ]
+}

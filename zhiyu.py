@@ -11,8 +11,16 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 PY = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 NAME = "zhiyu-rag"
-WORKBUDDY = Path.home() / ".workbuddy"
+HOME = Path.home()
+WORKBUDDY = HOME / ".workbuddy"
 LOCAL_MARKET = WORKBUDDY / "plugins" / "marketplaces" / "workbuddy-plugins-local"
+PLUGIN_SRC = ROOT / "plugins" / NAME
+SKILL_SRC = PLUGIN_SRC / "skills" / NAME
+DSH_SRC = ROOT / "integrations" / "dsh"
+DSH_HOME = HOME / ".dsh"
+DSH_PROFILE = DSH_HOME / "profiles" / os.getenv("DSH_PROFILE", "desktop")
+MARKER_BEGIN = "# >>> zhiyu-rag-dsh >>>"
+MARKER_END = "# <<< zhiyu-rag-dsh <<<"
 
 
 def run(*args):
@@ -31,6 +39,73 @@ def atomic_json(path, config, original):
     finally:
         tmp.unlink(missing_ok=True)
     print("Registered in", path)
+
+
+def write_json(path, data):
+    original = path.read_bytes() if path.exists() else None
+    atomic_json(path, data, original)
+
+
+def read_json(path):
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def merge(path, spec):
+    if path.is_symlink():
+        raise SystemExit("Refusing to replace a symlink")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    original = path.read_bytes() if path.exists() else None
+    config = json.loads(original.decode("utf-8-sig")) if original is not None else {}
+    servers = config.setdefault("mcpServers", {})
+    if NAME in servers:
+        if servers[NAME] == spec:
+            print("Already configured")
+            return
+        raise SystemExit("Existing zhiyu-rag entry differs. Review it manually.")
+    servers[NAME] = spec
+    atomic_json(path, config, original)
+
+
+def copy_tree(src, dst):
+    """Copy files without deleting extra files already in dst. Returns True if changed."""
+    files = sorted(p for p in src.rglob("*") if p.is_file())
+    for src_file in files:
+        target = dst / src_file.relative_to(src)
+        if target.is_symlink():
+            raise SystemExit("Refusing to replace a symlink: " + str(target))
+    changed = False
+    for src_file in files:
+        target = dst / src_file.relative_to(src)
+        if target.is_file() and target.read_bytes() == src_file.read_bytes():
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_file, target)
+        print("Installed", target)
+        changed = True
+    return changed
+
+
+def write_text_if_changed(path, text):
+    if path.is_symlink():
+        raise SystemExit("Refusing to replace a symlink: " + str(path))
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print("Installed", path)
+
+
+def extra_args(spec):
+    return list(spec["args"][3:])
+
+
+def launcher_payload(spec):
+    data = {"root": str(ROOT), "python": str(PY), "args": extra_args(spec), "cwd": str(ROOT)}
+    if "env" in spec:
+        data["env"] = spec["env"]
+    return data
 
 
 def register_local_marketplace(info):
@@ -64,48 +139,107 @@ def register_local_marketplace(info):
 
 
 def install_workbuddy_plugin(spec):
-    """Register the MCP server and install the skill plugin into WorkBuddy's local market."""
-    source = ROOT / "plugins" / NAME
-    manifest = source / ".codebuddy-plugin" / "plugin.json"
+    """Register MCP and install the WorkBuddy skill plugin into the local market."""
+    manifest = PLUGIN_SRC / ".codebuddy-plugin" / "plugin.json"
     if not manifest.is_file():
         raise SystemExit("Missing WorkBuddy plugin manifest: " + str(manifest))
-    target = LOCAL_MARKET / NAME
-    files = sorted(p for p in source.rglob("*") if p.is_file())
-    for src in files:
-        dst = target / src.relative_to(source)
-        if dst.is_symlink():
-            raise SystemExit("Refusing to replace a symlink: " + str(dst))
     merge(WORKBUDDY / "mcp.json", spec)
-    for src in files:
-        dst = target / src.relative_to(source)
-        if dst.is_file() and dst.read_bytes() == src.read_bytes():
-            continue
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
-        print("Installed", src.relative_to(source).as_posix())
-    info = json.loads(manifest.read_text(encoding="utf-8-sig"))
-    register_local_marketplace(info)
+    target = LOCAL_MARKET / NAME
+    copy_tree(PLUGIN_SRC, target)
+    write_json(target / "zhiyu.json", launcher_payload(spec))
+    register_local_marketplace(read_json(manifest))
     print("WorkBuddy plugin ready at", target)
     print("Restart WorkBuddy to enable the skill.")
 
 
-def merge(path, spec):
-    if path.is_symlink():
-        raise SystemExit("Refusing to replace a symlink")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    original = path.read_bytes() if path.exists() else None
-    config = json.loads(original.decode("utf-8-sig")) if original is not None else {}
-    servers = config.setdefault("mcpServers", {})
-    if NAME in servers:
-        if servers[NAME] == spec:
-            print("Already configured")
-            return
-        raise SystemExit("Existing zhiyu-rag entry differs. Review it manually.")
-    servers[NAME] = spec
-    atomic_json(path, config, original)
+def install_claude_plugin(spec):
+    """Register MCP and install the Claude Code plugin manifest and skill."""
+    merge(HOME / ".claude.json", spec)
+    target = HOME / ".claude" / "plugins" / "local" / NAME
+    copy_tree(PLUGIN_SRC, target)
+    write_json(target / "zhiyu.json", launcher_payload(spec))
+    copy_tree(SKILL_SRC, HOME / ".claude" / "skills" / NAME)
+    print("Claude Code plugin ready at", target)
+    print("Restart Claude Code to enable the skill.")
+
+
+def install_gemini_plugin(spec):
+    """Register MCP and install the Gemini CLI extension and skill."""
+    merge(HOME / ".gemini" / "settings.json", spec)
+    target = HOME / ".gemini" / "extensions" / NAME
+    copy_tree(PLUGIN_SRC, target)
+    write_json(target / "zhiyu.json", launcher_payload(spec))
+    copy_tree(SKILL_SRC, HOME / ".gemini" / "skills" / NAME)
+    print("Gemini CLI extension ready at", target)
+    print("Restart Gemini CLI to enable the skill.")
+
+
+def install_cursor_plugin(spec):
+    """Register MCP and install a Cursor rule with the retrieval guidance."""
+    merge(HOME / ".cursor" / "mcp.json", spec)
+    body = SKILL_SRC.joinpath("SKILL.md").read_text(encoding="utf-8")
+    header = ("---\ndescription: Use the local zhiyu-rag MCP server to search local "
+              "documents and cite passages\nglobs: **/*\nalwaysApply: false\n---\n\n")
+    write_text_if_changed(HOME / ".cursor" / "rules" / (NAME + ".mdc"), header + body)
+    print("Cursor rule ready. Restart Cursor to enable the MCP server.")
+
+
+def install_agents_skill():
+    """Install the shared Agent Skills package under ~/.agents/skills."""
+    target = HOME / ".agents" / "skills" / NAME
+    copy_tree(SKILL_SRC, target)
+    icon = PLUGIN_SRC / "assets" / "icon.png"
+    if icon.is_file():
+        shutil.copy2(icon, target / "icon.png")
+    print("Agent skill ready at", target)
+
+
+def install_dsh_plugin(spec):
+    """Install the DSH user skill and Cordis bundle, and register the stdio MCP server."""
+    if not DSH_SRC.is_dir():
+        raise SystemExit("Missing DSH bundle source: " + str(DSH_SRC))
+    copy_tree(DSH_SRC / "skills" / NAME, DSH_HOME / "skills" / NAME)
+    bundle = DSH_PROFILE / "plugins" / "zhiyu-rag-dsh"
+    copy_tree(DSH_SRC, bundle)
+    config = {
+        "python": str(PY),
+        "args": ["-X", "utf8", str(ROOT / "mcp_server.py")] + extra_args(spec),
+        "cwd": str(ROOT),
+    }
+    if "env" in spec:
+        config["env"] = spec["env"]
+    write_json(bundle / "zhiyu-config.json", config)
+    pkg_path = DSH_PROFILE / "package.json"
+    if pkg_path.is_file():
+        pkg = read_json(pkg_path)
+        deps = pkg.setdefault("dependencies", {})
+        deps["zhiyu-rag-dsh"] = "file:" + bundle.as_posix()
+        bundles = pkg.setdefault("dsh", {}).setdefault("profile", {}).setdefault("bundles", [])
+        if "zhiyu-rag-dsh" not in bundles:
+            bundles.append("zhiyu-rag-dsh")
+        write_json(pkg_path, pkg)
+    patch_path = DSH_PROFILE / "cordis.patch.yml"
+    original = patch_path.read_text(encoding="utf-8") if patch_path.is_file() else ""
+    block = "\n".join([
+        MARKER_BEGIN,
+        "- insert:",
+        "    - id: zhiyu-rag",
+        "      name: zhiyu-rag-dsh",
+        MARKER_END,
+    ])
+    if MARKER_BEGIN not in original:
+        patch_path.parent.mkdir(parents=True, exist_ok=True)
+        write_text_if_changed(patch_path, original.rstrip() + "\n\n" + block + "\n")
+    print("DSH plugin ready at", bundle)
+    print("Restart DSH to enable the skill and MCP server.")
 
 
 def main():
+    targets = [
+        "codex", "workbuddy",
+        "workbuddy-plugin", "claude-plugin", "gemini-plugin",
+        "cursor-plugin", "dsh-plugin", "agents-skill", "all-plugins",
+    ]
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="action", required=True)
     cmds.add_parser("setup").add_argument("--with-chat", action="store_true")
@@ -116,7 +250,7 @@ def main():
     for name in ("install", "config"):
         cmd = cmds.add_parser(name)
         if name == "install":
-            cmd.add_argument("client", choices=["codex", "workbuddy", "workbuddy-plugin"])
+            cmd.add_argument("client", choices=targets)
         cmd.add_argument("--allow-root", type=Path)
     args = parser.parse_args()
     if args.action == "setup":
@@ -142,10 +276,27 @@ def main():
         spec["env"] = {"ZHIYU_PORT": str(int(os.environ["ZHIYU_PORT"]))}
     if args.action == "config":
         print(json.dumps({"mcpServers": {NAME: spec}}, indent=2, ensure_ascii=False))
-    elif args.client == "workbuddy":
-        merge(WORKBUDDY / "mcp.json", spec)
     elif args.client == "workbuddy-plugin":
         install_workbuddy_plugin(spec)
+    elif args.client == "claude-plugin":
+        install_claude_plugin(spec)
+    elif args.client == "gemini-plugin":
+        install_gemini_plugin(spec)
+    elif args.client == "cursor-plugin":
+        install_cursor_plugin(spec)
+    elif args.client == "dsh-plugin":
+        install_dsh_plugin(spec)
+    elif args.client == "agents-skill":
+        install_agents_skill()
+    elif args.client == "all-plugins":
+        install_workbuddy_plugin(spec)
+        install_claude_plugin(spec)
+        install_gemini_plugin(spec)
+        install_cursor_plugin(spec)
+        install_dsh_plugin(spec)
+        install_agents_skill()
+    elif args.client == "workbuddy":
+        merge(WORKBUDDY / "mcp.json", spec)
     else:
         exe = shutil.which("codex")
         if not exe:
