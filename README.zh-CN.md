@@ -31,19 +31,19 @@ python zhiyu.py search "examples/员工权限申请制度.txt" "用户数据导�
 
 ## 第三步，按需接入 Agent
 
-首次注册选一个客户端。下列写法只允许查询已入库的资料。想让 Agent 自己导入新文件，请先看[目录授权版命令](docs/agents.md)。
+选自己用的 Agent 执行一条命令。每条 `*-plugin` 命令都会同时注册 MCP、装好技能与图标/展示信息。默认只允许查询已入库的资料；想让 Agent 自己导入新文件，请先看[目录授权版命令](docs/agents.md)。
 
 ```sh
-python zhiyu.py install codex
+python zhiyu.py install workbuddy-plugin   # WorkBuddy
+python zhiyu.py install claude-plugin      # Claude Code
+python zhiyu.py install gemini-plugin      # Gemini CLI
+python zhiyu.py install cursor-plugin      # Cursor
+python zhiyu.py install dsh-plugin         # DeepSeek Harness (DSH)
+python zhiyu.py install agents-skill       # ~/.agents/skills 通用技能目录
+python zhiyu.py install all-plugins        # 一次装齐以上全部
 ```
 
-或 WorkBuddy 一步装好 MCP 与技能插件：
-
-```sh
-python zhiyu.py install workbuddy-plugin
-```
-
-重启对应客户端，新开对话问“用知屿检索员工权限申请制度，用户数据导出最长几天？请给出文件名和原文。” 每次使用前确保本机服务在运行。只需注册 MCP 时可用 `python zhiyu.py install workbuddy`；目录授权、市场安装等其他方式见[给 Codex、WorkBuddy 接入](docs/agents.md)。
+用 Codex 时执行 `python zhiyu.py install codex`，再按[接入文档](docs/agents.md)从 GitHub 市场添加技能。装完重启客户端，新开对话问“用知屿检索员工权限申请制度，用户数据导出最长几天？请给出文件名和原文。” 每次使用前确保本机服务在运行。各 Agent 的具体安装位置、图标与市场命令见[给 Codex、WorkBuddy 及其他 Agent 接入](docs/agents.md)。
 
 ## 第四步，可选的网页和本地问答
 

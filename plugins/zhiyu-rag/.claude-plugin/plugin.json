@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "zhiyu-rag",
+  "displayName": "知屿文档检索 / Zhiyu RAG",
+  "version": "0.1.0",
+  "description": "Search a local Zhiyu library with cited passages. Install with python zhiyu.py install claude-plugin (registers MCP and the skill).",
+  "author": {
+    "name": "web-chen-js"
+  },
+  "homepage": "https://github.com/web-chen-js/zhiyu-rag",
+  "repository": "https://github.com/web-chen-js/zhiyu-rag.git",
+  "license": "MIT",
+  "keywords": ["rag", "mcp", "document-search", "local", "chinese"],
+  "skills": ["./skills/"],
+  "mcpServers": {
+    "zhiyu-rag": {
+      "command": "python",
+      "args": ["-X", "utf8", "${CLAUDE_PLUGIN_ROOT}/server.py"],
+      "cwd": "${CLAUDE_PLUGIN_ROOT}"
+    }
+  }
+}

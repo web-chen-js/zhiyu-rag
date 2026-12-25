@@ -1,0 +1,12 @@
+{
+  "name": "zhiyu-rag",
+  "version": "0.1.0",
+  "description": "Search a local Zhiyu library with cited passages. Install with python zhiyu.py install gemini-plugin (registers MCP and the skill).",
+  "mcpServers": {
+    "zhiyu-rag": {
+      "command": "python",
+      "args": ["-X", "utf8", "${extensionPath}/server.py"],
+      "cwd": "${extensionPath}"
+    }
+  }
+}

@@ -2,68 +2,91 @@
 
 [Quick start](../README.md#quick-start) · [中文安装](../README.zh-CN.md)
 
-MCP lets an agent call local tools. The client starts a small adapter over standard input/output (stdio). Keep the local API running separately. Run commands in the checkout after setup. Choose one registration per client.
+MCP lets an agent call local tools. The client starts a small adapter over standard input/output (stdio). Keep the local API running separately (`python zhiyu.py start`). Run commands in the checkout after setup.
 
-## Read-only ｜ 仅检索已入库资料
+Every `*-plugin` command below is **one step**: it registers the MCP server **and** installs the skill, icon and display metadata where the agent supports them. All commands are idempotent — running them again updates files without creating duplicate registrations.
 
-```sh
-python zhiyu.py install codex
-```
+## One command per agent ｜ 一行命令对照表
 
-Requires the Codex CLI on PATH. Check with `codex mcp get zhiyu-rag`. Remove with `codex mcp remove zhiyu-rag`.
+| Agent | 命令 | MCP 配置位置 | 技能 / 图标 / 展示信息 | 图标 |
+| --- | --- | --- | --- | --- |
+| **WorkBuddy** | `python zhiyu.py install workbuddy-plugin` | `~/.workbuddy/mcp.json` | `~/.workbuddy/plugins/marketplaces/workbuddy-plugins-local/zhiyu-rag`（`.codebuddy-plugin/plugin.json` 中英文展示 + `ai.workbuddy/assets/icon.svg` + 市场登记） | ✅ SVG |
+| **Claude Code** | `python zhiyu.py install claude-plugin` | `~/.claude.json` | `~/.claude/skills/zhiyu-rag/SKILL.md` + `~/.claude/plugins/local/zhiyu-rag`（`.claude-plugin/plugin.json` 含 `displayName`、`.mcp.json`、`assets/icon.png`） | ✅ PNG |
+| **Gemini CLI** | `python zhiyu.py install gemini-plugin` | `~/.gemini/settings.json` | `~/.gemini/extensions/zhiyu-rag`（`gemini-extension.json` 含 `mcpServers` + `skills/`）+ `~/.gemini/skills/zhiyu-rag/SKILL.md` | ✅ PNG |
+| **Cursor** | `python zhiyu.py install cursor-plugin` | `~/.cursor/mcp.json` | `~/.cursor/rules/zhiyu-rag.mdc`（含 `description` 与技能正文） | 规则元数据 |
+| **DSH / DeepSeek Harness** | `python zhiyu.py install dsh-plugin` | `~/.dsh/profiles/desktop/plugins/zhiyu-rag-dsh/zhiyu-config.json` → `mcpManager.register` | `~/.dsh/skills/zhiyu-rag/SKILL.md` + Cordis bundle（`package.json` 含 `icon.png`、`locale/zh.json`、`en.json`、`cordis.patch.yml`） | ✅ PNG |
+| **Agent Skills 通用目录** | `python zhiyu.py install agents-skill` | —（仅技能） | `~/.agents/skills/zhiyu-rag/SKILL.md` + `icon.png` | ✅ PNG |
+| **全部** | `python zhiyu.py install all-plugins` | 以上全部 | 以上全部 | ✅ |
 
-```sh
-python zhiyu.py install workbuddy
-```
+所有插件都复用同一份 [`skills/zhiyu-rag/SKILL.md`](../plugins/zhiyu-rag/skills/zhiyu-rag/SKILL.md) 与同一套图标资产；`plugins/zhiyu-rag/server.py` 是随包的标准库启动器，读取安装目录里的 `zhiyu.json` 转发到你的检出目录，因此插件清单本身不含任何本机绝对路径。
 
-Merges a server entry into [WorkBuddy’s user configuration](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/MCP-Guide) at `~/.workbuddy/mcp.json`. Restart the client and check MCP status. Remove only the zhiyu-rag entry to disconnect. Existing conflicting registrations are left untouched.
+Add `--allow-root ./inbox` to any command to enable importing new files from that dedicated folder.
 
 ## File import ｜ 允许导入指定文件夹
 
-Choose a dedicated directory with no unrelated documents. This example creates an inbox in the checkout. Run only the line for your client after creating it.
+Choose a dedicated directory with no unrelated documents. This example creates an inbox in the checkout:
 
 ```sh
 mkdir inbox
-python zhiyu.py install codex --allow-root ./inbox
-python zhiyu.py install workbuddy --allow-root ./inbox
 python zhiyu.py install workbuddy-plugin --allow-root ./inbox
+python zhiyu.py install claude-plugin --allow-root ./inbox
+python zhiyu.py install dsh-plugin --allow-root ./inbox
 ```
 
-把文件放进 inbox，再告诉助手“用知屿检索授权目录中的制度.pdf，只查这份文件，附页码和原文”。已有同名配置时先检查旧配置，再按上节移除旧项并重新注册。**目录限制只控制新导入，全库已存内容仍然可查。** 不要授权整个用户目录。
+把文件放进 inbox，再告诉助手“用知屿检索授权目录中的制度.pdf，只查这份文件，附页码和原文”。已有同名配置时先检查旧配置，按对应客户端的说明移除旧项后带相同参数重新注册。**目录限制只控制新导入，全库已存内容仍然可查。** 不要授权整个用户目录。
 
-Other clients with local stdio support can use `python zhiyu.py config` or `python zhiyu.py config --allow-root ./inbox`. Merge the emitted entry into the client's MCP settings. Keep absolute paths private. For a single import use `python zhiyu.py search "path/to/file.pdf" "question"` without permanent folder access.
+For a single import without permanent folder access, run `python zhiyu.py search "path/to/file.pdf" "question"`. Other MCP clients can use `python zhiyu.py config` or `python zhiyu.py config --allow-root ./inbox` and merge the emitted JSON into their settings.
 
-## Optional Codex plugin ｜ 可选的检索操作指引
+## Notes per agent ｜ 各客户端细节
 
-After MCP registration, install the skill from our [self-hosted marketplace](https://developers.openai.com/plugins/build/plugins). It teaches evidence citation, task polling and file scoping. It does not install Python or register the server. This is independent of the official directory.
+### WorkBuddy
 
-```sh
-codex plugin marketplace add web-chen-js/zhiyu-rag
-codex plugin add zhiyu-rag@zhiyu
-```
-
-## WorkBuddy plugin ｜ WorkBuddy 技能插件
-
-One command registers the MCP server **and** installs the skill plugin into `~/.workbuddy/plugins/marketplaces/workbuddy-plugins-local`, then restart the client:
-
-```sh
-python zhiyu.py install workbuddy-plugin
-# or allow imports from a dedicated folder
-python zhiyu.py install workbuddy-plugin --allow-root ./inbox
-```
-
-It is idempotent: re-running keeps the MCP entry and marketplace entry up to date without duplicating them. The plugin packages the skill, Chinese/English display metadata and an icon, and has **no connector of its own**: the stdio executable path depends on each user's checkout, so `zhiyu.py` remains the single source of truth for the MCP registration. No API key is involved.
-
-`plugins/zhiyu-rag` 同时提供 WorkBuddy 插件清单，与 Codex 插件共用同一份 `SKILL.md`。一条命令即可完成 MCP 注册并把技能、中英文展示信息与图标装进 `~/.workbuddy/plugins/marketplaces/workbuddy-plugins-local`，重启客户端即可；重复执行不会产生重复条目。插件**不自带连接器**：stdio 可执行路径与用户各自的检出目录绑定，因此 MCP 注册仍由 `zhiyu.py` 负责。
-
-Alternatively, the repository root includes `.codebuddy-plugin/marketplace.json`, so WorkBuddy Code CLI can install the skill from the marketplace (after `python zhiyu.py install workbuddy`):
+`install workbuddy-plugin` writes `mcpServers.zhiyu-rag` to `~/.workbuddy/mcp.json`, copies the plugin into `workbuddy-plugins-local`, and registers the marketplace entry. Restart the client; the card shows 「知屿文档检索」 with the SVG icon and zh/en descriptions. WorkBuddy Code CLI can also install the skill from the marketplace:
 
 ```sh
 /plugin marketplace add web-chen-js/zhiyu-rag
 /plugin install zhiyu-rag@zhiyu-rag
 ```
 
-In the WorkBuddy desktop app you can also install the plugin from the plugin market UI.
+### Claude Code
+
+`install claude-plugin` writes `mcpServers.zhiyu-rag` to `~/.claude.json`, installs the skill under `~/.claude/skills/zhiyu-rag`, and copies the full plugin (`.claude-plugin/plugin.json` with `displayName`, `.mcp.json`, `assets/icon.png`) to `~/.claude/plugins/local/zhiyu-rag`. Restart Claude Code. Claude Code's plugin manager shows text metadata (`displayName` / `description`); it has no plugin icon field. To distribute via marketplace instead:
+
+```sh
+/plugin marketplace add web-chen-js/zhiyu-rag
+/plugin install zhiyu-rag@zhiyu-rag
+```
+
+### Gemini CLI
+
+`install gemini-plugin` writes `mcpServers.zhiyu-rag` to `~/.gemini/settings.json`, installs the skill to `~/.gemini/skills/zhiyu-rag`, and copies the extension (`gemini-extension.json` + `server.py` + `assets/icon.png`) to `~/.gemini/extensions/zhiyu-rag`. Restart Gemini CLI. You can also install the copied extension with `gemini extensions install ~/.gemini/extensions/zhiyu-rag` or link it with `gemini extensions link`.
+
+### Cursor
+
+`install cursor-plugin` writes `mcpServers.zhiyu-rag` to `~/.cursor/mcp.json` and installs `~/.cursor/rules/zhiyu-rag.mdc` with the same guidance. Cursor has no plugin icon; the rule's `description` provides the display text. Restart Cursor.
+
+### DSH / DeepSeek Harness
+
+`install dsh-plugin` installs the skill to `$DSH_HOME/skills/zhiyu-rag` and copies the Cordis bundle (see [`integrations/dsh`](../integrations/dsh)) to `~/.dsh/profiles/desktop/plugins/zhiyu-rag-dsh`, together with `zhiyu-config.json`. It adds `zhiyu-rag-dsh` to the profile's `package.json` dependencies and `dsh.profile.bundles`, and appends a `# >>> zhiyu-rag-dsh >>>` block to `cordis.patch.yml` without touching your other patches. On startup `lib/index.js` injects `mcpManager` and calls `ctx.mcpManager.register('zhiyu-rag', {...})`. Restart DSH; set `DSH_PROFILE=web` to target the web profile. To uninstall, remove the marked block, the dependency/bundle entries, and the two installed directories.
+
+### Codex
+
+Requires the Codex CLI on PATH:
+
+```sh
+python zhiyu.py install codex
+```
+
+Check with `codex mcp get zhiyu-rag`. Remove with `codex mcp remove zhiyu-rag`. Then add the skill from the self-hosted marketplace:
+
+```sh
+codex plugin marketplace add web-chen-js/zhiyu-rag
+codex plugin add zhiyu-rag@zhiyu
+```
+
+### Shared Agent Skills directory
+
+`install agents-skill` installs `SKILL.md` and `icon.png` into `~/.agents/skills/zhiyu-rag`, the cross-agent Agent Skills layout. Pair it with `python zhiyu.py config` for clients that read MCP settings manually.
 
 ## Tool contract
 
@@ -82,4 +105,5 @@ The last three require startup authorization. Profiles are auto, novel, markdown
 - Service unreachable or wrong instance: run the server from the same checkout. Stop conflicting processes or set ZHIYU_PORT to the same free port in both terminals before start and install. The instance check prevents accidental cross-library requests. It is not authentication.
 - No tools: restart your client, verify its MCP entry, then start a new conversation. A cloud-only client cannot directly launch programs on your computer.
 - No import tools: read-only mode is working as designed. Review folder permissions before re-registering.
-- Moving or upgrading: stop the service, back up data, install the desired release separately, restore data into the new checkout, then re-register absolute paths. Uninstalling the plugin alone does not remove data or the MCP registration.
+- Existing `zhiyu-rag` entry differs: the installer refuses to overwrite a conflicting MCP entry. Remove the old entry in that client's config and re-run with the same flags.
+- Moving or upgrading: stop the service, back up data, install the desired release separately, restore data into the new checkout, then re-run the install command to refresh absolute paths. Uninstalling the skill alone does not remove data or the MCP registration.

@@ -1,0 +1,5 @@
+# zhiyu-rag-dsh bundle layer: mounts the node half, which registers the
+# zhiyu-rag stdio MCP server through mcpManager using zhiyu-config.json.
+- insert:
+    - id: zhiyu-rag
+      name: zhiyu-rag-dsh
