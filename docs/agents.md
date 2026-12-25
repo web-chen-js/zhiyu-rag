@@ -43,9 +43,16 @@ codex plugin add zhiyu-rag@zhiyu
 
 ## Optional WorkBuddy plugin ｜ 可选的 WorkBuddy 技能插件
 
-`plugins/zhiyu-rag` also carries a WorkBuddy plugin manifest (`.codebuddy-plugin/plugin.json`), sharing the same `SKILL.md` with the Codex plugin. It packages the skill, Chinese/English display metadata and an icon, and has **no connector of its own**: the stdio executable path depends on each user's checkout, so `python zhiyu.py install workbuddy` remains the single source of truth for the MCP registration. Register the server first, then install `plugins/zhiyu-rag` into WorkBuddy's local plugin market (`workbuddy-plugins-local`) and restart the client. No API key is involved.
+`plugins/zhiyu-rag` also carries a WorkBuddy plugin manifest (`.codebuddy-plugin/plugin.json`), sharing the same `SKILL.md` with the Codex plugin. The repository root includes `.codebuddy-plugin/marketplace.json`, so WorkBuddy Code CLI can install it like the Codex plugin:
 
-`plugins/zhiyu-rag` 同时提供 WorkBuddy 插件清单，与 Codex 插件共用同一份 `SKILL.md`。它只打包技能、中英文展示信息与图标，**不自带连接器**：stdio 可执行路径与用户各自的检出目录绑定，因此 MCP 注册仍以 `python zhiyu.py install workbuddy` 为准。先注册 MCP，再把 `plugins/zhiyu-rag` 加入 WorkBuddy 本地插件市场并重启客户端。
+```sh
+/plugin marketplace add web-chen-js/zhiyu-rag
+/plugin install zhiyu-rag@zhiyu-rag
+```
+
+In the WorkBuddy desktop app, install the plugin from the plugin market UI, or register it into `workbuddy-plugins-local` directly. The plugin packages the skill, Chinese/English display metadata and an icon, and has **no connector of its own**: the stdio executable path depends on each user's checkout, so `python zhiyu.py install workbuddy` remains the single source of truth for the MCP registration. Register the server first, then install the plugin and restart the client. No API key is involved.
+
+`plugins/zhiyu-rag` 同时提供 WorkBuddy 插件清单，与 Codex 插件共用同一份 `SKILL.md`。仓库根目录带 `.codebuddy-plugin/marketplace.json`，WorkBuddy Code CLI 可像 Codex 一样从市场安装。插件只打包技能、中英文展示信息与图标，**不自带连接器**：stdio 可执行路径与用户各自的检出目录绑定，因此 MCP 注册仍以 `python zhiyu.py install workbuddy` 为准。先注册 MCP，再安装插件并重启客户端。
 
 ## Tool contract
 

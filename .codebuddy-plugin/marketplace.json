@@ -1,0 +1,17 @@
+{
+  "name": "zhiyu-rag",
+  "description": "知屿本机文档检索插件市场 / Zhiyu RAG plugin marketplace",
+  "owner": {
+    "name": "web-chen-js",
+    "url": "https://github.com/web-chen-js/zhiyu-rag"
+  },
+  "plugins": [
+    {
+      "name": "zhiyu-rag",
+      "description": "本机文档检索与定向导入，回答附原文出处；需先运行 python zhiyu.py install workbuddy",
+      "description_en": "Search local documents with cited passages; requires python zhiyu.py install workbuddy",
+      "version": "0.1.0",
+      "source": "./plugins/zhiyu-rag"
+    }
+  ]
+}
