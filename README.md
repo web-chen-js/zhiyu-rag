@@ -30,10 +30,11 @@ Choose one command in the second terminal. Registering a server does not start t
 ```sh
 python zhiyu.py install codex
 python zhiyu.py install workbuddy
+python zhiyu.py install workbuddy-plugin
 python zhiyu.py config
 ```
 
-The first two commands register a read-only MCP server for the specified client. The last prints JSON for other compatible clients. To enable importing files choose the [folder-scoped variant](docs/agents.md) **before** registration. The optional Codex skill is distributed via our GitHub marketplace; WorkBuddy users can install the skill plugin from `plugins/zhiyu-rag` (see [Agent setup](docs/agents.md)).
+The first two commands register a read-only MCP server for the specified client. `install workbuddy-plugin` does both in one step: it registers the MCP server and installs the WorkBuddy skill plugin (skill, icon and display metadata) into `~/.workbuddy/plugins/marketplaces/workbuddy-plugins-local`. The last command prints JSON for other compatible clients. To enable importing files choose the [folder-scoped variant](docs/agents.md) **before** registration. The optional Codex skill is distributed via our GitHub marketplace (see [Agent setup](docs/agents.md)).
 
 ## Optional browser application
 

@@ -26,6 +26,7 @@ Choose a dedicated directory with no unrelated documents. This example creates a
 mkdir inbox
 python zhiyu.py install codex --allow-root ./inbox
 python zhiyu.py install workbuddy --allow-root ./inbox
+python zhiyu.py install workbuddy-plugin --allow-root ./inbox
 ```
 
 把文件放进 inbox，再告诉助手“用知屿检索授权目录中的制度.pdf，只查这份文件，附页码和原文”。已有同名配置时先检查旧配置，再按上节移除旧项并重新注册。**目录限制只控制新导入，全库已存内容仍然可查。** 不要授权整个用户目录。
@@ -41,18 +42,28 @@ codex plugin marketplace add web-chen-js/zhiyu-rag
 codex plugin add zhiyu-rag@zhiyu
 ```
 
-## Optional WorkBuddy plugin ｜ 可选的 WorkBuddy 技能插件
+## WorkBuddy plugin ｜ WorkBuddy 技能插件
 
-`plugins/zhiyu-rag` also carries a WorkBuddy plugin manifest (`.codebuddy-plugin/plugin.json`), sharing the same `SKILL.md` with the Codex plugin. The repository root includes `.codebuddy-plugin/marketplace.json`, so WorkBuddy Code CLI can install it like the Codex plugin:
+One command registers the MCP server **and** installs the skill plugin into `~/.workbuddy/plugins/marketplaces/workbuddy-plugins-local`, then restart the client:
+
+```sh
+python zhiyu.py install workbuddy-plugin
+# or allow imports from a dedicated folder
+python zhiyu.py install workbuddy-plugin --allow-root ./inbox
+```
+
+It is idempotent: re-running keeps the MCP entry and marketplace entry up to date without duplicating them. The plugin packages the skill, Chinese/English display metadata and an icon, and has **no connector of its own**: the stdio executable path depends on each user's checkout, so `zhiyu.py` remains the single source of truth for the MCP registration. No API key is involved.
+
+`plugins/zhiyu-rag` 同时提供 WorkBuddy 插件清单，与 Codex 插件共用同一份 `SKILL.md`。一条命令即可完成 MCP 注册并把技能、中英文展示信息与图标装进 `~/.workbuddy/plugins/marketplaces/workbuddy-plugins-local`，重启客户端即可；重复执行不会产生重复条目。插件**不自带连接器**：stdio 可执行路径与用户各自的检出目录绑定，因此 MCP 注册仍由 `zhiyu.py` 负责。
+
+Alternatively, the repository root includes `.codebuddy-plugin/marketplace.json`, so WorkBuddy Code CLI can install the skill from the marketplace (after `python zhiyu.py install workbuddy`):
 
 ```sh
 /plugin marketplace add web-chen-js/zhiyu-rag
 /plugin install zhiyu-rag@zhiyu-rag
 ```
 
-In the WorkBuddy desktop app, install the plugin from the plugin market UI, or register it into `workbuddy-plugins-local` directly. The plugin packages the skill, Chinese/English display metadata and an icon, and has **no connector of its own**: the stdio executable path depends on each user's checkout, so `python zhiyu.py install workbuddy` remains the single source of truth for the MCP registration. Register the server first, then install the plugin and restart the client. No API key is involved.
-
-`plugins/zhiyu-rag` 同时提供 WorkBuddy 插件清单，与 Codex 插件共用同一份 `SKILL.md`。仓库根目录带 `.codebuddy-plugin/marketplace.json`，WorkBuddy Code CLI 可像 Codex 一样从市场安装。插件只打包技能、中英文展示信息与图标，**不自带连接器**：stdio 可执行路径与用户各自的检出目录绑定，因此 MCP 注册仍以 `python zhiyu.py install workbuddy` 为准。先注册 MCP，再安装插件并重启客户端。
+In the WorkBuddy desktop app you can also install the plugin from the plugin market UI.
 
 ## Tool contract
 

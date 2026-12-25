@@ -8,8 +8,8 @@
   "plugins": [
     {
       "name": "zhiyu-rag",
-      "description": "本机文档检索与定向导入，回答附原文出处；需先运行 python zhiyu.py install workbuddy",
-      "description_en": "Search local documents with cited passages; requires python zhiyu.py install workbuddy",
+      "description": "本机文档检索与定向导入，回答附原文出处；可用 python zhiyu.py install workbuddy-plugin 一步安装",
+      "description_en": "Search local documents with cited passages; install with python zhiyu.py install workbuddy-plugin",
       "version": "0.1.0",
       "source": "./plugins/zhiyu-rag"
     }

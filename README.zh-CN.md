@@ -37,13 +37,13 @@ python zhiyu.py search "examples/员工权限申请制度.txt" "用户数据导�
 python zhiyu.py install codex
 ```
 
-或
+或 WorkBuddy 一步装好 MCP 与技能插件：
 
 ```sh
-python zhiyu.py install workbuddy
+python zhiyu.py install workbuddy-plugin
 ```
 
-重启对应客户端，新开对话问“用知屿检索员工权限申请制度，用户数据导出最长几天？请给出文件名和原文。” 每次使用前确保本机服务在运行。WorkBuddy 用户还可以把 `plugins/zhiyu-rag` 作为技能插件装入本地插件市场，详见[给 Codex、WorkBuddy 接入](docs/agents.md)。
+重启对应客户端，新开对话问“用知屿检索员工权限申请制度，用户数据导出最长几天？请给出文件名和原文。” 每次使用前确保本机服务在运行。只需注册 MCP 时可用 `python zhiyu.py install workbuddy`；目录授权、市场安装等其他方式见[给 Codex、WorkBuddy 接入](docs/agents.md)。
 
 ## 第四步，可选的网页和本地问答
 
