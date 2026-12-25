@@ -43,7 +43,7 @@ python zhiyu.py install codex
 python zhiyu.py install workbuddy
 ```
 
-重启对应客户端，新开对话问“用知屿检索员工权限申请制度，用户数据导出最长几天？请给出文件名和原文。” 每次使用前确保本机服务在运行。
+重启对应客户端，新开对话问“用知屿检索员工权限申请制度，用户数据导出最长几天？请给出文件名和原文。” 每次使用前确保本机服务在运行。WorkBuddy 用户还可以把 `plugins/zhiyu-rag` 作为技能插件装入本地插件市场，详见[给 Codex、WorkBuddy 接入](docs/agents.md)。
 
 ## 第四步，可选的网页和本地问答
 

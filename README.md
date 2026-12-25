@@ -33,7 +33,7 @@ python zhiyu.py install workbuddy
 python zhiyu.py config
 ```
 
-The first two commands register a read-only MCP server for the specified client. The last prints JSON for other compatible clients. To enable importing files choose the [folder-scoped variant](docs/agents.md) **before** registration. The optional Codex skill is distributed via our GitHub marketplace.
+The first two commands register a read-only MCP server for the specified client. The last prints JSON for other compatible clients. To enable importing files choose the [folder-scoped variant](docs/agents.md) **before** registration. The optional Codex skill is distributed via our GitHub marketplace; WorkBuddy users can install the skill plugin from `plugins/zhiyu-rag` (see [Agent setup](docs/agents.md)).
 
 ## Optional browser application
 
