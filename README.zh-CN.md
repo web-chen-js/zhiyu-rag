@@ -1,10 +1,12 @@
 # 知屿 RAG ｜ 本地文档检索
 
-[English](README.md) · [功能与使用场景](docs/features.md) · [给 Codex、WorkBuddy 接入](docs/agents.md)
+[English](README.md) · [功能与使用场景](docs/features.md) · [Agent 接入（main）](docs/agents.md)
 
 把一份 PDF、Word 或小说放进知屿，问一个问题，拿到相关原文和位置。你可以自己核对，也可以让 Agent 根据原文回答。检索不需要 API Key。第一次安装需要联网下载依赖和向量模型。
 
 ## 第一步，安装并启动
+
+以下快速入门使用稳定版 v0.1.0。
 
 准备好 Git 和 64 位 Python 3.10 或 3.11，需带 pip、venv。Windows 可用 PowerShell。macOS、Linux 如果只有 python3 命令，请把下文的 python 换成 python3。
 
@@ -31,7 +33,29 @@ python zhiyu.py search "examples/员工权限申请制度.txt" "用户数据导�
 
 ## 第三步，按需接入 Agent
 
-选自己用的 Agent 执行一条命令。每条 `*-plugin` 命令都会同时注册 MCP、装好技能与图标/展示信息。默认只允许查询已入库的资料；想让 Agent 自己导入新文件，请先看[目录授权版命令](docs/agents.md)。
+### 稳定版（v0.1.0）
+
+如果按第一步检出了 v0.1.0，在同一目录的第二个终端里，选自己用的 Agent 执行其中一条：
+
+```sh
+python zhiyu.py install codex       # Codex（需安装 Codex CLI）
+python zhiyu.py install workbuddy   # WorkBuddy（仅注册 MCP）
+```
+
+注册后重启客户端，并保持本机服务运行。可选技能、其他 MCP 客户端及文件导入授权方式请看 [v0.1.0 接入文档](https://github.com/web-chen-js/zhiyu-rag/blob/v0.1.0/docs/agents.md)。下方的新插件安装命令不适用于 v0.1.0。
+
+### 开发版（main）
+
+想体验新版 Agent 安装器，请单独检出 `main` 分支。如果稳定版服务还在占用同一端口，先停止它。从稳定版目录的上一级执行：
+
+```sh
+git clone --branch main --depth 1 https://github.com/web-chen-js/zhiyu-rag.git zhiyu-rag-main
+cd zhiyu-rag-main
+python zhiyu.py setup
+python zhiyu.py start
+```
+
+保留这个窗口，在 `zhiyu-rag-main` 目录再开一个终端。如果要用第二步的示例测试，请先在新目录重新运行示例检索（两个检出目录的资料库独立），再按需选择一条命令。每条 `*-plugin` 命令都会同时注册 MCP，并在客户端支持的情况下装好技能与图标/展示信息。`agents-skill` 仅安装通用技能。
 
 ```sh
 python zhiyu.py install workbuddy-plugin   # WorkBuddy
@@ -43,7 +67,9 @@ python zhiyu.py install agents-skill       # ~/.agents/skills 通用技能目录
 python zhiyu.py install all-plugins        # 一次装齐以上全部
 ```
 
-用 Codex 时执行 `python zhiyu.py install codex`，再按[接入文档](docs/agents.md)从 GitHub 市场添加技能。装完重启客户端，新开对话问“用知屿检索员工权限申请制度，用户数据导出最长几天？请给出文件名和原文。” 每次使用前确保本机服务在运行。各 Agent 的具体安装位置、图标与市场命令见[给 Codex、WorkBuddy 及其他 Agent 接入](docs/agents.md)。
+用 Codex 时执行 `python zhiyu.py install codex`，再按[接入文档](docs/agents.md)从 GitHub 市场添加技能。默认仅查询已入库资料；如需让 Agent 导入新文件，先创建专用目录（如 `mkdir inbox`），再为 MCP 注册命令添加 `--allow-root ./inbox`。切换检出目录时，先检查并移除冲突的旧注册，再重新注册。各 Agent 的具体安装位置、图标与市场命令见 [main 分支接入文档](docs/agents.md)。
+
+装完重启客户端，新开对话问“用知屿检索员工权限申请制度，用户数据导出最长几天？请给出文件名和原文。” 每次使用前确保对应检出目录的本机服务在运行。
 
 ## 第四步，可选的网页和本地问答
 

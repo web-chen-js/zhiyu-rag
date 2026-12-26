@@ -1,10 +1,12 @@
 # Zhiyu RAG · 知屿
 
-[中文安装与使用](README.zh-CN.md) · [功能详解](docs/features.md) · [Agent setup](docs/agents.md) · [Releases](https://github.com/web-chen-js/zhiyu-rag/releases)
+[中文安装与使用](README.zh-CN.md) · [功能详解](docs/features.md) · [Agent setup (main)](docs/agents.md) · [Releases](https://github.com/web-chen-js/zhiyu-rag/releases)
 
 Search a local document from the command line, a browser or an MCP client. Zhiyu indexes text on your machine and returns passages with their source. Chinese documents are the primary target. The web interface is in Chinese.
 
 ## Quick start
+
+The commands below use the stable release, v0.1.0.
 
 Use Git and 64-bit Python 3.10 or 3.11 with pip and venv. On Linux/macOS substitute `python3` for `python` if needed. On headless Linux, OpenCV may need libGL and libglib. The first setup downloads Python packages and the Chinese BGE encoder from Hugging Face or ModelScope. No API key, Node.js or GPU is required for search.
 
@@ -25,7 +27,29 @@ Look for `stage: ready` and **3 个连续自然日** in `sources`. Replace the f
 
 ## Use with an agent
 
-Choose the command for your agent in the second terminal. Each `*-plugin` command registers the MCP server **and** installs the skill, icon and display metadata for that agent. Registering a server does not start the API. Restart the client after installation.
+### Stable release (v0.1.0)
+
+If you followed the quick start above, choose one command in the second terminal in the same checkout:
+
+```sh
+python zhiyu.py install codex       # Codex (requires the Codex CLI)
+python zhiyu.py install workbuddy   # WorkBuddy (MCP registration only)
+```
+
+Restart the client after registration. Keep the API running separately. For optional skills, other MCP clients and file import permissions, see the [v0.1.0 Agent guide](https://github.com/web-chen-js/zhiyu-rag/blob/v0.1.0/docs/agents.md). The plugin installer commands below are not available in v0.1.0.
+
+### Development version (main)
+
+To try the newer Agent installers, use a separate checkout of `main`. Stop the stable service first if it is running on the same port. From the parent directory of the stable checkout, run:
+
+```sh
+git clone --branch main --depth 1 https://github.com/web-chen-js/zhiyu-rag.git zhiyu-rag-main
+cd zhiyu-rag-main
+python zhiyu.py setup
+python zhiyu.py start
+```
+
+Keep this terminal open. In a second terminal in `zhiyu-rag-main`, rerun the sample search from the quick start if you want to test with it (this checkout has its own library), then choose the command for your agent. Each `*-plugin` command registers the MCP server and installs the skill, icon and display metadata where supported. `agents-skill` installs only the shared skill.
 
 ```sh
 python zhiyu.py install workbuddy-plugin   # WorkBuddy
@@ -37,7 +61,7 @@ python zhiyu.py install agents-skill       # ~/.agents/skills (Agent Skills stan
 python zhiyu.py install all-plugins        # every target above
 ```
 
-For Codex, run `python zhiyu.py install codex` and then add the skill from the GitHub marketplace; `python zhiyu.py config` prints JSON for other MCP clients. Add `--allow-root ./inbox` to any install command to let the agent import new files from a dedicated folder. See [Agent setup](docs/agents.md) for the full command, icon and metadata matrix per agent.
+For Codex on main, use `python zhiyu.py install codex` and add the skill from the GitHub marketplace. `python zhiyu.py config` prints JSON for other MCP clients. To enable file imports, create a dedicated directory (for example `mkdir inbox`) and add `--allow-root ./inbox` to the MCP registration command. Restart the client after installation. When switching checkouts, inspect and remove any conflicting existing registration before re-registering. See the [main Agent guide](docs/agents.md) for the full command, icon and metadata matrix per agent.
 
 ## Optional browser application
 
